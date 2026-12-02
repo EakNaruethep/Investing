@@ -28,4 +28,6 @@ On Windows without Python, `price_watch.ps1` and `build_watchlist.ps1` do the sa
 - `pit_backtest.ps1` + `build_pit.ps1`: the point-in-time backtest for Nov 2015 – Nov 2026. It uses only 10-K figures that were filed before each decision date. The raw SEC files in `data/sec/` are not committed; download them again when you need them.
 - `model2.py`, `tier.py`, `build_tier.py`: the earlier 10-year backtest. Much of its 2016–2021 data was entered from memory.
 
+- `dca_day_effect.py` + `build_dca_report.py`: tests whether any day of the month is up 80–90% of the time because of monthly DCA flows (IVV, VOO, SPY, GLD, IAU, 10 years of Yahoo daily prices). Report: `archive/2026-12-02-dca-day-effect.html`. Result: no day beats ~67%, and nothing survives a multiple-testing correction.
+
 Nothing in this repository is investment advice.
