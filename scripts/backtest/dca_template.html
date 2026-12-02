@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCA Day Effect</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+/*__STYLE__*/
+.heat td{padding:4px 6px;text-align:center;font-size:12.5px}
+.heat th{text-align:center}
+.heat td:first-child{text-align:left;font-weight:600}
+.axis{fill:var(--text-muted);font-size:11px}
+.cite{font-size:13.5px}
+.cite li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>วันไหนของเดือนที่ "มักจะขึ้น" เพราะคน DCA?</h1>
+<p class="sub">ทดสอบแนวคิดของ Eak: คนจำนวนมาก DCA เข้า IVV / VOO (หรือทอง) ทุกเดือน จึงอาจมีบางวันของเดือนที่ราคาขึ้นเกือบทุกครั้ง เช่น ชนะ 80–90%</p>
+<p class="muted" id="meta"></p>
+
+<div class="callout">
+<p><b>คำตอบสั้น: แนวคิดมีเหตุผลและมีงานวิจัยรองรับ แต่ไม่มีวันไหนใกล้ 80–90% เลย</b> ใน 10 ปีที่ผ่านมา IVV ขึ้น <b id="c-base"></b> ของวันทั้งหมดอยู่แล้ว วันที่ดีที่สุดของเดือนขึ้นเพียง <b id="c-max"></b> และเมื่อปรับสำหรับการทดสอบหลายวันพร้อมกัน ก็ไม่มีวันไหนต่างจากวันทั่วไปอย่างมีนัยสำคัญ ทองก็ได้ผลแบบเดียวกัน</p>
+<p>สิ่งที่พอเห็นได้คือ "ช่วงเปลี่ยนเดือน" (วันทำการสุดท้ายของเดือน + 3 วันแรกของเดือนใหม่) ซึ่งเป็นแค่ <b id="c-tomdays"></b> ของวันทั้งหมด แต่ให้กำไรราว <b id="c-tomshare"></b> ของทั้งหมด ผลนี้เล็กเกินไปที่จะเอามาเทรดหลังหักต้นทุน แต่พอใช้เลือกวัน DCA ได้ฟรี ๆ</p>
+</div>
+
+<div class="grid3" style="margin-top:14px" id="tiles"></div>
+
+<h2>1. ทำไมแนวคิดนี้ฟังดูมีเหตุผล: งานวิจัยที่เกี่ยวข้อง</h2>
+<div class="card cite">
+<p>ปรากฏการณ์นี้มีชื่อเรียกว่า <b>Turn-of-the-Month effect</b> และถูกศึกษามาเกือบ 40 ปี เหตุผลหลักที่นักวิจัยเสนอตรงกับที่ Eak คิด คือเงินไหลเข้าเป็นรอบ ๆ ตามรอบเงินเดือน</p>
+<ul>
+<li><b>Ariel (1987), Journal of Financial Economics:</b> ผลตอบแทนหุ้นสหรัฐ 1963–1981 เกือบทั้งหมดเกิดในครึ่งแรกของเดือน (นับจากวันสุดท้ายของเดือนก่อน)</li>
+<li><b>Lakonishok &amp; Smidt (1988), Review of Financial Studies:</b> ดัชนี Dow Jones ราว 90 ปี ช่วงเปลี่ยนเดือนให้ผลตอบแทนสูงกว่าวันปกติชัดเจน</li>
+<li><b>Ogden (1990), Journal of Finance:</b> อธิบายด้วยรอบการจ่ายเงิน เช่น เงินเดือน เงินปันผล ดอกเบี้ย ที่ออกช่วงปลาย/ต้นเดือน ทำให้มีเงินสดไหลเข้าตลาด ซึ่งคือแนวคิดเดียวกับเรื่องคน DCA</li>
+<li><b>McConnell &amp; Xu (2008), Financial Analysts Journal:</b> ข้อมูลสหรัฐ 1926–2005 ผลตอบแทนส่วนเกินของหุ้นเกือบทั้งหมดอยู่ใน 4 วันรอบสิ้นเดือน และพบใน 30 จาก 35 ประเทศ</li>
+<li><b>Etula, Rinne, Suominen &amp; Vaittinen (2020), Review of Financial Studies "Dash for Cash":</b> สถาบันต้องขายหุ้นเพื่อหาเงินสดจ่ายภาระปลายเดือน ราคาจึงถูกกดก่อนสิ้นเดือนแล้วเด้งกลับช่วงต้นเดือน</li>
+</ul>
+<p class="muted">รายการอ้างอิงนี้เขียนจากความรู้เดิม ไม่ได้เปิดดูต้นฉบับในรอบนี้ ตัวเลขในส่วนที่ 2–6 คำนวณใหม่จากข้อมูลจริงทั้งหมด</p>
+<p><b>แต่ทำไมไม่มีทางถึง 80–90%:</b></p>
+<ul>
+<li>หุ้นสหรัฐขยับวันละประมาณ ±1% แต่ผลตอบแทนเฉลี่ยต่อวันแค่ราว 0.05% ข่าวและเศรษฐกิจในวันนั้นจึงมีผลมากกว่าแรงซื้อจาก DCA หลายเท่า</li>
+<li>เงิน DCA รายย่อยเล็กมากเมื่อเทียบกับมูลค่าซื้อขายหุ้นสหรัฐที่สูงหลายแสนล้านดอลลาร์ต่อวัน และคน DCA กระจายหลายวัน (วันที่ 1, 15, วันเงินเดือนออก, ทุกสองสัปดาห์)</li>
+<li>ถ้ามีวันที่ขึ้น 85% จริง กองทุนจะซื้อดักไว้ก่อนวันนั้น แรงซื้อดักนี้จะดันราคาขึ้นเร็วกว่าเดิมและทำให้ผลในวันนั้นหายไปเอง งานวิจัยหลายชิ้นจึงพบว่าผลนี้อ่อนลงหลังถูกตีพิมพ์</li>
+</ul>
+</div>
+
+<h2>2. ทดสอบอย่างไร</h2>
+<div class="card">
+<ul>
+<li>ราคาปิดปรับปันผลรายวันจาก Yahoo ย้อนหลัง 10 ปี (ธ.ค. 2016 – 1 ธ.ค. 2026) ของ IVV, VOO, SPY (ใช้ตรวจซ้ำ) และทอง GLD, IAU</li>
+<li>"ชนะ" = ราคาปิดวันนั้นสูงกว่าราคาปิดวันก่อนหน้า</li>
+<li>แบ่ง 2 แบบ: <b>วันที่ตามปฏิทิน</b> (1–31) และ <b>วันทำการที่ N ของเดือน</b> (+1 = วันทำการแรก, −1 = วันทำการสุดท้าย) แบบหลังสำคัญกว่า เพราะวันที่ 1 ตามปฏิทินมักตรงกับวันหยุด</li>
+<li>ทดสอบนัยสำคัญด้วย exact binomial test เทียบกับอัตราขึ้นปกติของ ETF ตัวนั้น และปรับสำหรับการทดสอบหลายวันพร้อมกันด้วย Benjamini–Hochberg (q) และ Bonferroni เพราะถ้าทดสอบ 31 วัน จะมีราว 1–2 วันที่ดูดี (p &lt; 0.05) โดยบังเอิญเสมอ</li>
+<li>ตรวจซ้ำนอกตัวอย่าง: เลือกวันที่ดีที่สุดจาก 5 ปีแรก แล้วดูว่า 5 ปีหลังยังดีอยู่ไหม</li>
+</ul>
+<p class="muted">โปรแกรม: <code>scripts/backtest/dca_day_effect.py</code> และ <code>build_dca_report.py</code></p>
+</div>
+
+<h2>3. สรุปทุก ETF</h2>
+<div class="card tblwrap"><table id="tsum"></table></div>
+
+<h2>4. ดูราย ETF</h2>
+<div class="tabs" id="tabs" role="group" aria-label="เลือก ETF"></div>
+
+<div class="card">
+<h3>อัตราชนะตามวันทำการของเดือน</h3>
+<p class="muted">แท่งสีน้ำเงิน = ขึ้นบ่อยกว่าวันทั่วไป, สีส้ม = น้อยกว่า · เส้นประเทา = อัตราขึ้นปกติ · เส้นแดง = เป้า 80% · ตัวอย่างวันละ ~119 ครั้ง</p>
+<div class="chart" id="ch-td"></div>
+</div>
+
+<div class="card">
+<h3>อัตราชนะตามวันที่ตามปฏิทิน</h3>
+<p class="muted">วันที่ 29–31 มีตัวอย่างน้อย (บางเดือนไม่มี) จึงแกว่งมาก</p>
+<div class="chart" id="ch-cal"></div>
+</div>
+
+<div class="card tblwrap">
+<h3>5 อันดับวันที่ดีที่สุด และค่านัยสำคัญ</h3>
+<table id="ttop"></table>
+<p class="muted">p &lt; 0.05 ยังไม่พอ ต้องดู q (ปรับการทดสอบหลายครั้ง) ถ้า q &gt; 0.10 แปลว่าผลนี้เกิดจากความบังเอิญได้</p>
+</div>
+
+<h2>5. ปีที่ดีมาก ๆ ไม่ได้บอกอะไรกับปีหน้า</h2>
+<div class="card tblwrap">
+<p>ถ้าดูทีละปี (ปีละ ~12 ครั้งต่อวัน) จะเห็นช่องที่ขึ้น 80–100% ได้บ่อย ซึ่งน่าจะเป็นสิ่งที่ทำให้แนวคิดนี้ดูน่าเชื่อ แต่ช่องเหล่านั้นไม่ได้ดีต่อในปีถัดไป</p>
+<p id="persist"></p>
+<table class="heat" id="theat"></table>
+</div>
+
+<h2>6. ทดสอบนอกตัวอย่าง และช่วงเปลี่ยนเดือน</h2>
+<div class="card tblwrap">
+<h3>เลือกวันดีที่สุดจาก 5 ปีแรก แล้วใช้ใน 5 ปีหลัง</h3>
+<table id="toos"></table>
+</div>
+<div class="card">
+<h3>ถ้าถือเฉพาะช่วงเปลี่ยนเดือน (วันทำการ −1 ถึง +3) เทียบกับถือตลอด</h3>
+<p class="muted">เงิน $1 · ไม่รวมค่าคอมมิชชันและภาษี · นอกช่วงถือเงินสดที่ไม่มีดอกเบี้ย</p>
+<div class="legend"><span><i style="background:var(--s1)"></i>ถือตลอด</span><span><i style="background:var(--s2)"></i>ถือเฉพาะช่วงเปลี่ยนเดือน</span></div>
+<div class="chart" id="ch-curve"></div>
+<p id="tomtext"></p>
+</div>
+
+<h2>7. สรุปสำหรับ Eak</h2>
+<div class="verdict">
+<div class="card"><h3><span class="badge b-bad">ไม่ผ่าน</span> ใช้เป็นกลยุทธ์ทำเงิน</h3>
+<p>ไม่มีวันไหนชนะถึง 70% ตามเกณฑ์ 70/30 ของ Eak เลย ไม่ต้องพูดถึง 80–90% วันที่ดูดีใน 5 ปีแรกกลับมาใกล้ค่าปกติใน 5 ปีหลัง และการถือเฉพาะวันที่ดีให้ผลแย่กว่าถือตลอดมาก เพราะพลาดวันขึ้นอื่น ๆ ส่วนใหญ่</p></div>
+<div class="card"><h3><span class="badge b-warn">ใช้ได้เล็กน้อย</span> เลือกวัน DCA</h3>
+<p>ถ้าจะ DCA อยู่แล้ว การซื้อราว 1 สัปดาห์ก่อนสิ้นเดือน (วันทำการที่ 6 ก่อนสิ้นเดือน) แทนวันที่ 1 ของเดือนถัดไป ในข้อมูล IVV 10 ปีนี้ได้ราคาถูกกว่าเฉลี่ยราว 0.2–0.3% ต่อครั้ง ตรงกับงานวิจัยเรื่องช่วงเปลี่ยนเดือน แต่ยังไม่ผ่านการทดสอบนัยสำคัญ จึงถือเป็นการเลือกวันที่ไม่เสียอะไร มากกว่าเป็นกำไรที่แน่นอน</p></div>
+<div class="card"><h3><span class="badge b-good">คงเดิม</span> วิธีหลัก</h3>
+<p>ผลนี้สอดคล้องกับกติกาเดิมของ Eak: เมื่อไม่มีสัญญาณซื้อหุ้นรายตัว ให้ถือ IVV ไว้ตลอด เวลาที่อยู่ในตลาดสำคัญกว่าการเลือกวัน</p></div>
+</div>
+
+<p class="muted" style="margin-top:28px">ข้อมูลราคา: Yahoo Finance (adjusted close) · ทดสอบข้อมูลย้อนหลังไม่รับประกันผลในอนาคต · ไม่ใช่คำแนะนำการลงทุน</p>
+</div>
+<div id="tip"></div>
+
+<script>
+const D = __DATA__;
+const T = Object.keys(D.tickers);
+const pct = (x, d=1) => (x*100).toFixed(d) + '%';
+const bp = x => (x*100).toFixed(2) + '%';
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const tip = document.getElementById('tip');
+function showTip(e, h){ tip.innerHTML = h; tip.style.opacity = 1; const x = Math.min(e.clientX + 12, innerWidth - 270); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 12) + 'px'; }
+function hideTip(){ tip.style.opacity = 0; }
+const tomShare = r => { const a = Math.log(1 + r.tom.tom_total), b = Math.log(1 + r.tom.rest_total); return a / (a + b); };
+
+const I = D.tickers.IVV;
+document.getElementById('meta').textContent = `ข้อมูล ${I.start} ถึง ${I.end} · ${I.n.toLocaleString()} วันทำการต่อ ETF · คำนวณ ${D.generated}`;
+document.getElementById('c-base').textContent = pct(I.base);
+document.getElementById('c-max').textContent = pct(Math.max(I.max_cal, I.max_td));
+document.getElementById('c-tomdays').textContent = pct(I.tom.days / (I.tom.days + I.tom.rest_days), 0);
+document.getElementById('c-tomshare').textContent = pct(tomShare(I), 0);
+
+const allQ = T.flatMap(t => [...D.tickers[t].cal, ...D.tickers[t].td].map(r => r.q_bh));
+document.getElementById('tiles').innerHTML = [
+  ['อัตราขึ้นปกติของ IVV', pct(I.base), 'ทุกวันรวมกัน 10 ปี'],
+  ['วันที่ดีที่สุด (ทุก ETF)', pct(Math.max(...T.map(t => Math.max(D.tickers[t].max_cal, D.tickers[t].max_td)))), 'ห่างจากเป้า 80–90% มาก'],
+  ['ค่า q ต่ำสุดหลังปรับ', Math.min(...allQ).toFixed(2), 'ต้อง < 0.05 ถึงจะเชื่อได้ · ไม่มีวันไหนผ่าน'],
+].map(([a,b,c]) => `<div class="card tile" style="margin-top:0"><div class="muted">${a}</div><div class="big">${b}</div><div class="muted">${c}</div></div>`).join('');
+
+// summary table
+(() => {
+  let h = '<tr><th>ETF</th><th>อัตราขึ้นปกติ</th><th>วันทำการดีสุด</th><th>อัตราชนะ</th><th>วันที่ปฏิทินดีสุด</th><th>อัตราชนะ</th><th>q ต่ำสุด</th><th>ช่วงเปลี่ยนเดือน<br>ให้กำไร</th></tr>';
+  for (const t of T) {
+    const r = D.tickers[t];
+    const bt = r.td.reduce((a,b) => b.win > a.win ? b : a), bc = r.cal.reduce((a,b) => b.win > a.win ? b : a);
+    const q = Math.min(...r.cal.map(x => x.q_bh), ...r.td.map(x => x.q_bh));
+    h += `<tr><td><b>${t}</b>${t==='GLD'||t==='IAU'?' <span class="muted">ทอง</span>':''}</td><td>${pct(r.base)}</td><td>${bt.label}</td><td>${pct(bt.win)}</td><td>${bc.k}</td><td>${pct(bc.win)} <span class="muted">(n=${bc.n})</span></td><td>${q.toFixed(2)}</td><td>${pct(tomShare(r),0)} <span class="muted">จาก ${pct(r.tom.days/(r.tom.days+r.tom.rest_days),0)} ของวัน</span></td></tr>`;
+  }
+  document.getElementById('tsum').innerHTML = h;
+})();
+
+function barChart(el, items, base, xlab) {
+  const W = 960, H = 300, L = 44, R = 10, Tp = 12, B = 34;
+  const lo = 0.3, hi = 1.0, y = v => Tp + (hi - v) / (hi - lo) * (H - Tp - B);
+  const bw = (W - L - R) / items.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟอัตราชนะ">`;
+  for (let g = 0.3; g <= 1.001; g += 0.1) s += `<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${css('--grid')}"/><text class="axis" x="${L-6}" y="${y(g)+4}" text-anchor="end">${Math.round(g*100)}%</text>`;
+  items.forEach((r, i) => {
+    const x = L + i * bw + bw * 0.15, w = bw * 0.7, top = y(Math.max(r.win, lo));
+    const col = r.win >= base ? css('--pos') : css('--neg');
+    s += `<rect x="${x}" y="${top}" width="${w}" height="${y(lo)-top}" rx="2" fill="${col}" data-i="${i}"/>`;
+    s += `<text class="axis" x="${x + w/2}" y="${H - B + 14}" text-anchor="middle">${esc(r.label ?? r.k)}</text>`;
+  });
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(base)}" y2="${y(base)}" stroke="${css('--text-muted')}" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  s += `<line x1="${L}" x2="${W-R}" y1="${y(0.8)}" y2="${y(0.8)}" stroke="${css('--bad')}" stroke-width="1.5"/><text class="axis" x="${W-R}" y="${y(0.8)-5}" text-anchor="end" style="fill:${css('--bad')}">เป้า 80%</text>`;
+  s += `<text class="axis" x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${xlab}</text></svg>`;
+  el.innerHTML = s;
+  el.querySelectorAll('rect').forEach(rc => {
+    const r = items[+rc.dataset.i];
+    rc.addEventListener('mousemove', e => showTip(e, `<b>${esc(xlab)} ${esc(r.label ?? r.k)}</b><br>ขึ้น ${r.wins}/${r.n} = ${pct(r.win)}<br>เฉลี่ย ${bp(r.mean)} ต่อวัน<br>p = ${r.p.toFixed(3)} · q = ${r.q_bh.toFixed(2)}`));
+    rc.addEventListener('mouseleave', hideTip);
+  });
+}
+
+function lineChart(el, c) {
+  const W = 960, H = 280, L = 44, R = 10, Tp = 12, B = 28;
+  const mx = Math.max(...c.bh, ...c.tom) * 1.05, mn = Math.min(...c.bh, ...c.tom, 1) * 0.95;
+  const x = i => L + i / (c.dates.length - 1) * (W - L - R), y = v => Tp + (mx - v) / (mx - mn) * (H - Tp - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟมูลค่าเงิน">`;
+  const step = mx > 3 ? 0.5 : 0.25;
+  for (let g = Math.ceil(mn/step)*step; g <= mx; g += step) s += `<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${css('--grid')}"/><text class="axis" x="${L-6}" y="${y(g)+4}" text-anchor="end">$${g.toFixed(2)}</text>`;
+  let lastY = '';
+  c.dates.forEach((d, i) => { const yr = d.slice(0,4); if (yr !== lastY && d.slice(5,7) === '01') { s += `<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="middle">${yr}</text>`; lastY = yr; } });
+  const path = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  s += `<path d="${path(c.bh)}" fill="none" stroke="${css('--s1')}" stroke-width="2"/><path d="${path(c.tom)}" fill="none" stroke="${css('--s2')}" stroke-width="2"/>`;
+  s += `<text class="axis" x="${W-R}" y="${y(c.bh.at(-1))-6}" text-anchor="end">$${c.bh.at(-1).toFixed(2)}</text><text class="axis" x="${W-R}" y="${y(c.tom.at(-1))-6}" text-anchor="end">$${c.tom.at(-1).toFixed(2)}</text></svg>`;
+  el.innerHTML = s;
+}
+
+function render(t) {
+  const r = D.tickers[t];
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  barChart(document.getElementById('ch-td'), r.td, r.base, 'วันทำการ');
+  barChart(document.getElementById('ch-cal'), r.cal, r.base, 'วันที่');
+  const top = [...r.td.map(x => ({...x, kind: 'วันทำการ ' + x.label})), ...r.cal.map(x => ({...x, kind: 'วันที่ ' + x.k}))].sort((a,b) => b.win - a.win).slice(0, 5);
+  document.getElementById('ttop').innerHTML = '<tr><th>วัน</th><th>ขึ้น / ทั้งหมด</th><th>อัตราชนะ</th><th>ปกติ</th><th>เฉลี่ยต่อวัน</th><th>p</th><th>q (BH)</th><th>ผล</th></tr>' +
+    top.map(x => `<tr><td>${x.kind}</td><td>${x.wins} / ${x.n}</td><td>${pct(x.win)}</td><td>${pct(r.base)}</td><td>${bp(x.mean)}</td><td>${x.p.toFixed(3)}</td><td>${x.q_bh.toFixed(2)}</td><td>${x.q_bh < 0.05 ? '<span class="badge b-good">มีนัยสำคัญ</span>' : '<span class="badge b-bad">อาจบังเอิญ</span>'}</td></tr>`).join('');
+  // heat
+  let h = '<tr><th>วันทำการ</th>' + r.years.map(y => `<th>${y}</th>`).join('') + '</tr>';
+  const hb = css('--h3'), hink = css('--h3ink');
+  for (const row of r.heat) {
+    h += `<tr><td>${row.label}</td>` + row.years.map(v => {
+      if (v == null) return '<td class="muted">–</td>';
+      const st = v >= 0.8 ? `background:${hb};color:${hink};font-weight:600` : v >= 0.65 ? `background:${css('--h2')};color:#fff` : v <= 0.35 ? `background:${css('--bad-bg')};color:${css('--bad')}` : '';
+      return `<td style="${st}">${Math.round(v*100)}</td>`;
+    }).join('') + '</tr>';
+  }
+  document.getElementById('theat').innerHTML = h;
+  const p = r.persist;
+  document.getElementById('persist').innerHTML = `${t}: มี <b>${p.hot} ช่อง จาก ${p.cells}</b> ที่ขึ้น ≥ 80% ในปีนั้น แต่ในปีถัดไป วันเดียวกันขึ้นเฉลี่ยแค่ <b>${pct(p.next_mean)}</b> และไม่มีช่องไหนกลับมาถึง 80% อีก (${p.next_ge80} จาก ${p.next_n}) แปลว่าเป็นความบังเอิญ ไม่ใช่รูปแบบ <span class="muted">(ตัวเลขในตาราง = % วันที่ขึ้นในปีนั้น, สีเข้ม = ≥ 80%)</span>`;
+  // oos
+  const o = r.oos;
+  document.getElementById('toos').innerHTML = '<tr><th>เลือกจาก 5 ปีแรก</th><th>5 ปีแรก</th><th>5 ปีหลัง</th><th>จำนวน 5 ปีหลัง</th></tr>' +
+    `<tr><td>วันที่ปฏิทิน ${o.cal.day}</td><td>${pct(o.cal.in)}</td><td>${pct(o.cal.out)}</td><td>${o.cal.n_out}</td></tr>` +
+    `<tr><td>วันทำการ +${o.td_first.day}</td><td>${pct(o.td_first.in)}</td><td>${pct(o.td_first.out)}</td><td>${o.td_first.n_out}</td></tr>` +
+    `<tr><td>วันทำการ −${o.td_last.day}</td><td>${pct(o.td_last.in)}</td><td>${pct(o.td_last.out)}</td><td>${o.td_last.n_out}</td></tr>` +
+    `<tr><td class="muted">อัตราขึ้นปกติ</td><td class="muted">${pct(o.cal.base_in)}</td><td class="muted">${pct(o.cal.base_out)}</td><td></td></tr>`;
+  lineChart(document.getElementById('ch-curve'), r.curve);
+  const m = r.tom;
+  document.getElementById('tomtext').innerHTML = `${t}: ช่วงเปลี่ยนเดือนเฉลี่ย <b>${bp(m.tom_mean_day)}</b> ต่อวัน เทียบวันอื่น ${bp(m.rest_mean_day)} (t = ${m.t_mean_diff.t.toFixed(2)}, p = ${m.t_mean_diff.p.toFixed(2)} ยังไม่มีนัยสำคัญใน 10 ปีนี้) · ช่วง 4 วันนี้เป็นบวก <b>${pct(m.win_windows)}</b> ของ ${m.n_windows} เดือน เทียบกับช่วง 4 วันใด ๆ ที่เป็นบวก ${pct(m.win_any4)} · ถือเฉพาะช่วงนี้ได้ ${pct(m.tom_total,0)} แต่ถือตลอดได้ ${pct(r.curve.bh.at(-1)-1,0)}`;
+}
+
+document.getElementById('tabs').innerHTML = T.map(t => `<button type="button" data-t="${t}">${t}${t==='GLD'||t==='IAU'?' (ทอง)':''}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => render(b.dataset.t)));
+render('IVV');
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(document.querySelector('#tabs [aria-pressed="true"]').dataset.t));
+</script>
+</body>
+</html>
