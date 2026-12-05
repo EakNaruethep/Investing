@@ -15,6 +15,9 @@ the report such as "FCF ติดลบ 2 ไตรมาสล่าสุด" 
 If the report lacks the evidence table, its CSS or its script, they are added. The script then
 checks each FCF claim in the gate text (gw) against the data and prints a warning on a mismatch.
 
+It also writes the tabbed layout (summary first) and the Buffett 20-row second opinion at the
+live price, from data/buffett.json (scripts/buffett/weekly_buffett.py); see weekly_layout.py.
+
 Template: the current weekly-report.html if it has an S block, otherwise the 16 Nov report.
 Run from the repo root:  python3 scripts/dashboard/refresh_weekly.py
 Evidence only, prices untouched:  python3 scripts/dashboard/refresh_weekly.py --evidence-only
@@ -24,6 +27,9 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from price_watch import quote, ICT, TH_MON, ROOT  # noqa: E402
+import weekly_layout  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'scripts', 'buffett'))
+from weekly_buffett import evaluate as buffett_eval  # noqa: E402
 
 DST = os.path.join(ROOT, 'output', 'reports', 'weekly-report.html')
 BASE = os.path.join(ROOT, 'archive', '2026-11-24', '2026-11-16-graham-mag7-valuation.html')
@@ -180,6 +186,38 @@ def add_evidence(h, S, stamp):
     return h
 
 
+def add_tabs_and_buffett(h, S, stamp):
+    """Tabbed layout + Buffett second opinion at the live price (see weekly_layout.py)."""
+    try:
+        h = weekly_layout.migrate(h)
+    except ValueError as ex:  # an untabbed report with unknown headings: keep it, but say so loudly
+        print(f'WARNING weekly layout: could not split the report into tabs ({ex})')
+    bp = os.path.join(ROOT, 'data', 'buffett.json')
+    raw = json.load(open(bp, encoding='utf-8')) if os.path.exists(bp) else None
+    B = {'tnx': None, 'built': '', 'crit': [], 'must': [3, 6, 8], 'notCovered': {}, 'r': {}, 'asof': stamp}
+    if raw is None:
+        print('WARNING no data/buffett.json: run python3 scripts/buffett/weekly_buffett.py first')
+    else:
+        q = quote('%5ETNX')
+        tnx = round(q['price'], 2) if q else raw.get('tnx')
+        if not q:
+            print(f'WARNING no live 10-year yield from Yahoo; using the stored {tnx}')
+        B.update(tnx=tnx, built=raw.get('builtAt', ''), crit=raw['crit'], must=raw['must'],
+                 notCovered=raw.get('notCovered', {}))
+        for t, r in raw['stocks'].items():
+            d = S.get(t)
+            if not d or not d.get('price') or tnx is None:
+                continue
+            ev = buffett_eval(r, d['price'], tnx, d.get('eps'), None if d.get('na') else d.get('V'), d.get('buy'))
+            B['r'][t] = ev
+            print(f"BUFFETT {t:5} quality {ev['q']}/14 must {'Y' if ev['must'] else 'N'} price {'Y' if ev['pp'] else 'N'} -> {ev['dec']}"
+                  + (f" (fails {ev['fail']})" if ev['fail'] else '') + (' [stale SEC data]' if r.get('stale') else ''))
+    h, missing = weekly_layout.apply(h, B)
+    for m in missing:
+        print(f'WARNING weekly layout: {m} missing; keep the tab sections of the current report')
+    return h
+
+
 def main():
     src = DST if os.path.exists(DST) and 'S={' in open(DST, encoding='utf-8').read() else BASE
     h = open(src, encoding='utf-8').read()
@@ -223,6 +261,7 @@ def main():
                '<p class="muted">รายงานรายสัปดาห์ · มูลค่าและด่านต่างๆ ทบทวนตามงบล่าสุด · ตารางและคะแนนใช้ราคาล่าสุด ส่วนราคาที่อ้างในคำอธิบายบางจุดเป็นราคา ณ วันที่เขียน · ', h, count=1)
     h = h.replace('เช็คสัญญาณอัตโนมัติทุกวันจันทร์ 8:41 น.', 'รายงานรายวัน อ.–ส. 08:30 น. · รายสัปดาห์ จ. 08:30 น.')
     h = h.replace('ทุกวันจันทร์ 8:41 น. (เวลาไทย)', 'ทุกวันจันทร์ 08:30 น. (เวลาไทย)')
+    h = add_tabs_and_buffett(h, S, stamp)
     os.makedirs(os.path.dirname(DST), exist_ok=True)
     open(DST, 'w', encoding='utf-8').write(h)
     print(f'wrote {DST} from {os.path.relpath(src, ROOT)} at {stamp}; no price for: {failed or "none"}')
