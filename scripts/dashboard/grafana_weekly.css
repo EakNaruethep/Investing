@@ -94,3 +94,40 @@ ul{margin:6px 0;padding-left:20px}
 .ck .y{background:var(--good-bg);color:var(--good)} .ck .x{background:var(--bad-bg);color:var(--bad)} .ck .s{color:var(--text-muted)}
 .ck div{display:flex;gap:6px;align-items:flex-start}.ck .m{flex:none;margin-right:0!important}
 .ck .r{font-size:12px;color:var(--text-secondary);line-height:1.45;padding-top:2px}
+/* evidence links: a key claim links to the data that backs it */
+a.ev{color:#6e9fff;text-decoration:underline dotted;text-underline-offset:3px}
+a.ev::after{content:"\00a0🔎";font-size:11px}
+a.ev.ev-missing{color:var(--bad);text-decoration:line-through}
+[id]{scroll-margin-top:12px}
+tr:target td,.card:target,h3:target{background:var(--warn-bg)!important;transition:background .4s}
+.evtbl td{vertical-align:top}.evtbl .q{font-size:11.5px;color:var(--text-muted)}.evtbl .v{font-size:14px;font-weight:600}
+.evtbl .v.neg{color:var(--neg)}.evtbl .v.pos{color:var(--pos)}.evtbl .sm{font-size:11.5px;color:var(--text-secondary)}
+/* tabs and the Buffett second opinion: the live copy is written into the report by
+   scripts/dashboard/weekly_layout.py (TAB_CSS) on every refresh_weekly.py run */
+/*TABS-CSS:START*/
+#tabbar{position:sticky;top:0;z-index:20;display:flex;gap:2px;overflow-x:auto;margin:12px 0 0;padding:6px 0 0;background:var(--bg);border-bottom:1px solid var(--border);scrollbar-width:thin}
+#tabbar button{flex:none;font:inherit;font-size:13px;color:var(--text-secondary);background:transparent;border:1px solid transparent;border-bottom:none;border-radius:4px 4px 0 0;padding:7px 14px;cursor:pointer;white-space:nowrap}
+#tabbar button:hover{color:var(--text-primary);background:var(--surface-1)}
+#tabbar button.on{color:var(--text-primary);background:var(--surface-1);border-color:var(--border);box-shadow:inset 0 2px 0 #ff9830;margin-bottom:-1px}
+#tabbar button .n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:2px;font-size:11px;background:var(--surface-2);color:var(--text-muted)}
+section.tab{display:none;padding-top:4px}
+section.tab.on{display:block}
+section.tab>h2:first-child{margin-top:16px}
+.tabnext{display:flex;justify-content:space-between;gap:8px;margin-top:28px;font-size:12.5px}
+.tabnext a{color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:2px;padding:5px 10px;background:var(--surface-1)}
+.tabnext a:hover{color:var(--text-primary)}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:8px;margin-top:10px}
+.bx td,.bx th{padding:6px 7px}
+.bx td.ok{color:var(--good)} .bx td.no{color:var(--bad)} .bx td.na{color:var(--text-muted)}
+.bx td.ok,.bx td.no,.bx td.na{text-align:left;white-space:normal;min-width:84px;font-size:11.5px}
+.bx td.crit{text-align:left;white-space:normal;min-width:200px;position:sticky;left:0;background:var(--surface-1);z-index:1}
+.bx tr.sep td{background:var(--surface-2);color:var(--text-primary);font-weight:500;text-align:left}
+.bx tr.eak td.crit{border-left:3px solid #ff9830}
+.bx tr.buf td.crit{border-left:3px solid var(--s3)}
+.bx tr.tot td{border-top:1px solid var(--border);font-weight:500}
+.bx .must{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:2px;background:var(--bad-bg);color:var(--bad);margin-left:4px}
+.bx .add{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:2px;background:var(--warn-bg);color:var(--warn);margin-left:4px}
+.src{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:2px;margin-right:4px}
+.src.e{background:#3a2a12;color:#ff9830}.src.b{background:#14243d;color:#8ab8ff}
+@media print{#tabbar,.tabnext{display:none}section.tab{display:block!important}}
+/*TABS-CSS:END*/
