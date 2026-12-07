@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-11-30 08:36",
-  "reportAsOf": "หรือราคาล่าสุด ณ 30 พ.ย. 2026 08:35 น.",
+  "builtAt": "2026-12-07 08:45",
+  "reportAsOf": "หรือราคาล่าสุด ณ 7 ธ.ค. 2026 08:45 น.",
   "aaa": 6.12,
   "yld": 6.12,
   "report": "weekly-report.html",
@@ -23,8 +23,8 @@
       "q": 6.5,
       "cf": 9,
       "bs": 10,
-      "hold": "ข้อ D: Jensen Huang กลับมาเป็น CEO 23 พ.ย. 2026 แต่ยังมีเรื่องชิป Blackwell ในจีน การชี้แจงต่อสภาคองเกรส และคดีกลุ่มที่ยังไม่จบ",
-      "reportPrice": 150.49
+      "hold": "ข้อ D: Huang ชี้แจงสภาคองเกรสแล้ว ยอมรับชิปหลุดเข้าจีน การสอบสวนของ Commerce ยังค้าง และ Nvidia เลื่อนส่งงบ 10-Q",
+      "reportPrice": 138.81
     },
     {
       "t": "MSFT",
@@ -39,13 +39,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 7.95,
-      "vs": 7.5,
+      "score1": 8.12,
+      "vs": 8.2,
       "q": 9.5,
       "cf": 6.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 492.85
+      "reportPrice": 450.0
     },
     {
       "t": "AAPL",
@@ -66,7 +66,7 @@
       "cf": 10,
       "bs": 8.5,
       "hold": "",
-      "reportPrice": 358.54
+      "reportPrice": 345.87
     },
     {
       "t": "GOOGL",
@@ -81,13 +81,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ 2 ไตรมาสล่าสุด",
       "flag": false,
       "flagNote": "",
-      "score1": 7.8,
-      "vs": 7.9,
+      "score1": 7.72,
+      "vs": 7.6,
       "q": 8.5,
       "cf": 5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 274.96
+      "reportPrice": 285.39
     },
     {
       "t": "AMZN",
@@ -102,13 +102,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 5.3,
-      "vs": 5.0,
+      "score1": 5.27,
+      "vs": 4.9,
       "q": 7,
       "cf": 2.5,
       "bs": 5,
       "hold": "",
-      "reportPrice": 254.12
+      "reportPrice": 254.52
     },
     {
       "t": "META",
@@ -129,7 +129,7 @@
       "cf": 5.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 628.96
+      "reportPrice": 625.7
     },
     {
       "t": "TSLA",
@@ -150,7 +150,7 @@
       "cf": 2,
       "bs": 8,
       "hold": "",
-      "reportPrice": 400.0
+      "reportPrice": 410.65
     },
     {
       "t": "TSM",
@@ -165,13 +165,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.6,
-      "vs": 8.6,
+      "score1": 8.57,
+      "vs": 8.5,
       "q": 9,
       "cf": 7.5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 353.34
+      "reportPrice": 358.41
     },
     {
       "t": "SPCX",
@@ -192,7 +192,7 @@
       "cf": 1.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 133.59
+      "reportPrice": 132.01
     }
   ]
 }
