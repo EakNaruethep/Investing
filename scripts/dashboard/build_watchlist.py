@@ -26,7 +26,7 @@ def main():
             if depth == 0:
                 break
     S = json.loads(h[i:k + 1])
-    m = re.search(r'Aaa ต\.ค\. \d{4} = ([\d.]+)%', h) or re.search(r'Aaa[^0-9]{0,40}([\d.]+)%', h)
+    m = re.search(r'Aaa \S+ \d{4} = ([\d.]+)%', h) or re.search(r'Aaa[^0-9]{0,40}([\d.]+)%', h)
     aaa = float(m.group(1))
     m = re.search(r'ราคาปิด ([^·<]+)', h)
     hp = os.path.join(ROOT, 'data', 'd_holds.json')

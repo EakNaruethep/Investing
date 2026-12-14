@@ -1,16 +1,16 @@
 {
-  "builtAt": "2026-12-07 08:45",
-  "reportAsOf": "หรือราคาล่าสุด ณ 7 ธ.ค. 2026 08:45 น.",
-  "aaa": 6.12,
-  "yld": 6.12,
+  "builtAt": "2026-12-14 08:45",
+  "reportAsOf": "หรือราคาล่าสุด ณ 14 ธ.ค. 2026 08:45 น.",
+  "aaa": 6.06,
+  "yld": 6.06,
   "report": "weekly-report.html",
   "stocks": [
     {
       "t": "NVDA",
       "yahoo": "NVDA",
       "name": "Nvidia",
-      "V": 229.74,
-      "buy": 160.82,
+      "V": 232.01,
+      "buy": 162.41,
       "eps": 8.3,
       "g": 15.0,
       "na": false,
@@ -23,15 +23,15 @@
       "q": 6.5,
       "cf": 9,
       "bs": 10,
-      "hold": "ข้อ D: Huang ชี้แจงสภาคองเกรสแล้ว ยอมรับชิปหลุดเข้าจีน การสอบสวนของ Commerce ยังค้าง และ Nvidia เลื่อนส่งงบ 10-Q",
-      "reportPrice": 138.81
+      "hold": "ข้อ D: ส่ง 10-Q แล้ว (9 ธ.ค.) แต่ในงบเปิดเผยว่า SEC, DOJ และ Commerce กำลังสอบสวนเรื่องชิปหลุดเข้าจีน (กรณี Megaspeed) และมีจุดอ่อนในการควบคุมภายใน ค่าปรับยังประเมินไม่ได้",
+      "reportPrice": 127.53
     },
     {
       "t": "MSFT",
       "yahoo": "MSFT",
       "name": "Microsoft",
-      "V": 484.95,
-      "buy": 339.46,
+      "V": 489.75,
+      "buy": 342.82,
       "eps": 17.52,
       "g": 15.0,
       "na": false,
@@ -39,20 +39,20 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.12,
-      "vs": 8.2,
+      "score1": 8.2,
+      "vs": 8.5,
       "q": 9.5,
       "cf": 6.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 450.0
+      "reportPrice": 439.91
     },
     {
       "t": "AAPL",
       "yahoo": "AAPL",
       "name": "Apple",
-      "V": 146.56,
-      "buy": 102.59,
+      "V": 148.01,
+      "buy": 103.61,
       "eps": 8.98,
       "g": 7.1,
       "na": false,
@@ -66,14 +66,14 @@
       "cf": 10,
       "bs": 8.5,
       "hold": "",
-      "reportPrice": 345.87
+      "reportPrice": 338.65
     },
     {
       "t": "GOOGL",
       "yahoo": "GOOGL",
       "name": "Alphabet",
-      "V": 282.33,
-      "buy": 197.63,
+      "V": 285.13,
+      "buy": 199.59,
       "eps": 10.7,
       "g": 14.1,
       "na": false,
@@ -81,20 +81,20 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ 2 ไตรมาสล่าสุด",
       "flag": false,
       "flagNote": "",
-      "score1": 7.72,
-      "vs": 7.6,
+      "score1": 7.88,
+      "vs": 8.2,
       "q": 8.5,
       "cf": 5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 285.39
+      "reportPrice": 268.85
     },
     {
       "t": "AMZN",
       "yahoo": "AMZN",
       "name": "Amazon",
-      "V": 187.67,
-      "buy": 131.37,
+      "V": 189.53,
+      "buy": 132.67,
       "eps": 6.78,
       "g": 15.0,
       "na": false,
@@ -102,20 +102,20 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 5.27,
-      "vs": 4.9,
+      "score1": 5.35,
+      "vs": 5.2,
       "q": 7,
       "cf": 2.5,
       "bs": 5,
       "hold": "",
-      "reportPrice": 254.52
+      "reportPrice": 252.39
     },
     {
       "t": "META",
       "yahoo": "META",
       "name": "Meta",
-      "V": 603.35,
-      "buy": 422.34,
+      "V": 609.32,
+      "buy": 426.52,
       "eps": 30.74,
       "g": 9.4,
       "na": false,
@@ -123,20 +123,20 @@
       "gateNote": "ไม่ผ่าน: FCF ไตรมาสล่าสุดติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 7.12,
-      "vs": 7.4,
+      "score1": 6.95,
+      "vs": 6.7,
       "q": 8,
       "cf": 5.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 625.7
+      "reportPrice": 687.34
     },
     {
       "t": "TSLA",
       "yahoo": "TSLA",
       "name": "Tesla",
-      "V": 17.99,
-      "buy": 12.59,
+      "V": 18.17,
+      "buy": 12.71,
       "eps": 0.65,
       "g": 15.0,
       "na": false,
@@ -150,14 +150,14 @@
       "cf": 2,
       "bs": 8,
       "hold": "",
-      "reportPrice": 410.65
+      "reportPrice": 349.17
     },
     {
       "t": "TSM",
       "yahoo": "TSM",
       "name": "TSMC",
-      "V": 401.36,
-      "buy": 280.95,
+      "V": 405.33,
+      "buy": 283.73,
       "eps": 14.5,
       "g": 15.0,
       "na": false,
@@ -165,13 +165,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.57,
-      "vs": 8.5,
+      "score1": 8.72,
+      "vs": 9.1,
       "q": 9,
       "cf": 7.5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 358.41
+      "reportPrice": 330.97
     },
     {
       "t": "SPCX",
@@ -192,7 +192,7 @@
       "cf": 1.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 132.01
+      "reportPrice": 144.76
     }
   ]
 }
