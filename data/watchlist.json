@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-14 08:45",
-  "reportAsOf": "หรือราคาล่าสุด ณ 14 ธ.ค. 2026 08:45 น.",
+  "builtAt": "2026-12-21 08:34",
+  "reportAsOf": "หรือราคาล่าสุด ณ 21 ธ.ค. 2026 08:33 น.",
   "aaa": 6.06,
   "yld": 6.06,
   "report": "weekly-report.html",
@@ -23,8 +23,8 @@
       "q": 6.5,
       "cf": 9,
       "bs": 10,
-      "hold": "ข้อ D: ส่ง 10-Q แล้ว (9 ธ.ค.) แต่ในงบเปิดเผยว่า SEC, DOJ และ Commerce กำลังสอบสวนเรื่องชิปหลุดเข้าจีน (กรณี Megaspeed) และมีจุดอ่อนในการควบคุมภายใน ค่าปรับยังประเมินไม่ได้",
-      "reportPrice": 127.53
+      "hold": "ข้อ D: 10-Q (9 ธ.ค.) เปิดเผยว่า SEC, DOJ และ Commerce กำลังสอบสวนเรื่องชิปหลุดเข้าจีน (กรณี Megaspeed) และการสอบสวนยังขยายวง (18 ธ.ค. DOJ ขอสอบปากคำเจ้าหน้าที่ Commerce) ค่าปรับยังประเมินไม่ได้",
+      "reportPrice": 141.22
     },
     {
       "t": "MSFT",
@@ -39,13 +39,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.2,
-      "vs": 8.5,
+      "score1": 8.15,
+      "vs": 8.3,
       "q": 9.5,
       "cf": 6.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 439.91
+      "reportPrice": 452.15
     },
     {
       "t": "AAPL",
@@ -66,7 +66,7 @@
       "cf": 10,
       "bs": 8.5,
       "hold": "",
-      "reportPrice": 338.65
+      "reportPrice": 337.76
     },
     {
       "t": "GOOGL",
@@ -81,13 +81,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ 2 ไตรมาสล่าสุด",
       "flag": false,
       "flagNote": "",
-      "score1": 7.88,
-      "vs": 8.2,
+      "score1": 7.78,
+      "vs": 7.8,
       "q": 8.5,
       "cf": 5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 268.85
+      "reportPrice": 282.49
     },
     {
       "t": "AMZN",
@@ -102,13 +102,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 5.35,
-      "vs": 5.2,
+      "score1": 5.22,
+      "vs": 4.7,
       "q": 7,
       "cf": 2.5,
       "bs": 5,
       "hold": "",
-      "reportPrice": 252.39
+      "reportPrice": 264.38
     },
     {
       "t": "META",
@@ -123,13 +123,13 @@
       "gateNote": "ไม่ผ่าน: FCF ไตรมาสล่าสุดติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 6.95,
-      "vs": 6.7,
+      "score1": 6.88,
+      "vs": 6.4,
       "q": 8,
       "cf": 5.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 687.34
+      "reportPrice": 712.46
     },
     {
       "t": "TSLA",
@@ -150,7 +150,7 @@
       "cf": 2,
       "bs": 8,
       "hold": "",
-      "reportPrice": 349.17
+      "reportPrice": 393.33
     },
     {
       "t": "TSM",
@@ -165,13 +165,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.72,
-      "vs": 9.1,
+      "score1": 8.6,
+      "vs": 8.6,
       "q": 9,
       "cf": 7.5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 330.97
+      "reportPrice": 355.06
     },
     {
       "t": "SPCX",
@@ -192,7 +192,7 @@
       "cf": 1.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 144.76
+      "reportPrice": 154.0
     }
   ]
 }
