@@ -1,4 +1,4 @@
-# Daily report (Tuesday–Saturday 08:30 Thai time)
+# Daily report (Tuesday–Saturday 07:30 Thai time)
 
 In the root of this repository:
 

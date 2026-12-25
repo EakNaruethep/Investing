@@ -1,0 +1,43 @@
+# Phone notification for each daily report (Eak asked 2026-12-25).
+# Runs when the cloud daily run pushes a new daily-report.html to main.
+# Posts the summary as a comment on one pinned GitHub issue, written by
+# github-actions[bot] and mentioning the owner, so the GitHub mobile app
+# pushes it. If the NTFY_TOPIC secret is set, also sends it to ntfy.
+name: daily-notify
+on:
+  push:
+    branches: [main]
+    paths: ['output/reports/daily-report.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: daily-notify
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build message
+        run: python3 scripts/dashboard/daily_notify.py > msg.txt && cat msg.txt
+      - name: Comment on the daily issue (GitHub app push)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          TITLE="แจ้งเตือนรายงานรายวัน"
+          gh label create daily-report --color 1f6feb --description "Daily report notifications" -R "$REPO" 2>/dev/null || true
+          N=$(gh issue list -R "$REPO" --label daily-report --state open --json number --jq '.[0].number')
+          if [ -z "$N" ]; then
+            N=$(gh issue create -R "$REPO" --title "$TITLE" --label daily-report \
+              --body "แต่ละวันที่มีรายงานรายวัน ระบบจะคอมเมนต์สรุปที่นี่ เพื่อให้แอป GitHub แจ้งเตือนบนมือถือ @${{ github.repository_owner }}" | grep -o '[0-9]*$')
+          fi
+          { echo "@${{ github.repository_owner }} **$(head -1 msg.txt)**"; echo; tail -n +2 msg.txt | sed 's/$/  /'; } > body.md
+          gh issue comment "$N" -R "$REPO" --body-file body.md
+      - name: ntfy (optional)
+        if: env.NTFY_TOPIC != ''
+        run: |
+          python3 -c "import json,os;l=open('msg.txt',encoding='utf-8').read().strip().split('\\n');print(json.dumps({'topic':os.environ['NTFY_TOPIC'],'title':l[0],'message':'\\n'.join(l[1:]),'click':l[-1]},ensure_ascii=False))" > ntfy.json
+          curl -fsS -H "Content-Type: application/json" --data-binary @ntfy.json https://ntfy.sh/
