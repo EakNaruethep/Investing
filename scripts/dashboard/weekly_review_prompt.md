@@ -2,7 +2,9 @@
 
 Weekly full review of Eak's watchlist with the two-tier Graham buy rules. Work in the root of this repository and follow CLAUDE.md exactly (method, weights, rules A–D). Write the report in Thai. This analyses a method; it is not investment advice, and never execute trades.
 
-Stocks: AAPL, MSFT, GOOGL, AMZN, META, NVDA, TSLA, TSM (ADR, USD) and SpaceX (SPCX).
+Stocks: AAPL, MSFT, GOOGL, AMZN, META, NVDA, TSLA, TSM (ADR, USD), SpaceX (SPCX) and Micron (MU, added 2027-01-01).
+
+**Micron is a memory-cycle stock.** Its formula value and buy price come from peak EPS, so always say they must not be used as a target while rule C blocks it. Keep the card `#mu-deep` in `tab-stocks` current: last-quarter results, the EPS-cycle chart, the EPS scenario table, TrendForce contract prices, and news. If Yahoo has not published its newest quarter, add it to `scripts/backtest/q_MU.csv`.
 
 **Every number must be the latest available when the run starts.** Decide on the latest regular-session price: the last close, or the live price while the US market is open (Yahoo chart API `meta.regularMarketPrice`, as `scripts/dashboard/price_watch.py` `quote()` does). Pre-market and after-hours trades may be shown beside it as a small note only, never used for a decision. Compute % change against the previous trading day's close from `range=1mo&interval=1d`. Do not use `meta.chartPreviousClose`. Use the latest financial statements and news.
 

@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-28 08:34",
-  "reportAsOf": "หรือราคาล่าสุด ณ 28 ธ.ค. 2026 08:33 น.",
+  "builtAt": "2027-01-01 20:42",
+  "reportAsOf": "หรือราคาล่าสุด ณ 1 ม.ค. 2027 20:42 น.",
   "aaa": 6.06,
   "yld": 6.06,
   "report": "weekly-report.html",
@@ -24,7 +24,7 @@
       "cf": 9,
       "bs": 10,
       "hold": "ข้อ D: 10-Q (9 ธ.ค.) เปิดเผยว่า SEC, DOJ และ Commerce กำลังสอบสวนเรื่องชิปหลุดเข้าจีน (กรณี Megaspeed) และการสอบสวนยังขยายวง (18 ธ.ค. DOJ ขอสอบปากคำเจ้าหน้าที่ Commerce) ค่าปรับยังประเมินไม่ได้",
-      "reportPrice": 141.83
+      "reportPrice": 134.85
     },
     {
       "t": "MSFT",
@@ -39,13 +39,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.1,
-      "vs": 8.1,
+      "score1": 8.12,
+      "vs": 8.2,
       "q": 9.5,
       "cf": 6.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 466.63
+      "reportPrice": 457.31
     },
     {
       "t": "AAPL",
@@ -66,7 +66,7 @@
       "cf": 10,
       "bs": 8.5,
       "hold": "",
-      "reportPrice": 345.67
+      "reportPrice": 337.33
     },
     {
       "t": "GOOGL",
@@ -81,13 +81,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ 2 ไตรมาสล่าสุด",
       "flag": false,
       "flagNote": "",
-      "score1": 7.7,
-      "vs": 7.5,
+      "score1": 7.78,
+      "vs": 7.8,
       "q": 8.5,
       "cf": 5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 292.91
+      "reportPrice": 281.25
     },
     {
       "t": "AMZN",
@@ -102,13 +102,13 @@
       "gateNote": "ไม่ผ่าน: FCF ติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 5.1,
-      "vs": 4.2,
+      "score1": 5.17,
+      "vs": 4.5,
       "q": 7,
       "cf": 2.5,
       "bs": 5,
       "hold": "",
-      "reportPrice": 274.21
+      "reportPrice": 270.02
     },
     {
       "t": "META",
@@ -123,13 +123,13 @@
       "gateNote": "ไม่ผ่าน: FCF ไตรมาสล่าสุดติดลบ",
       "flag": false,
       "flagNote": "",
-      "score1": 6.8,
-      "vs": 6.1,
+      "score1": 6.9,
+      "vs": 6.5,
       "q": 8,
       "cf": 5.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 736.89
+      "reportPrice": 703.13
     },
     {
       "t": "TSLA",
@@ -150,7 +150,7 @@
       "cf": 2,
       "bs": 8,
       "hold": "",
-      "reportPrice": 393.52
+      "reportPrice": 389.99
     },
     {
       "t": "TSM",
@@ -165,13 +165,13 @@
       "gateNote": "ผ่าน",
       "flag": false,
       "flagNote": "",
-      "score1": 8.65,
-      "vs": 8.8,
+      "score1": 8.67,
+      "vs": 8.9,
       "q": 9,
       "cf": 7.5,
       "bs": 9.5,
       "hold": "",
-      "reportPrice": 348.11
+      "reportPrice": 339.09
     },
     {
       "t": "SPCX",
@@ -192,7 +192,28 @@
       "cf": 1.5,
       "bs": 7,
       "hold": "",
-      "reportPrice": 155.15
+      "reportPrice": 152.34
+    },
+    {
+      "t": "MU",
+      "yahoo": "MU",
+      "name": "Micron",
+      "V": 3073.24,
+      "buy": 2151.27,
+      "eps": 109.94,
+      "g": 15.0,
+      "na": false,
+      "gate": true,
+      "gateNote": "ผ่าน",
+      "flag": true,
+      "flagNote": "EPS โต 71%/ปี (5 ปี) และฐาน 3 ปีก่อน (FY23) ขาดทุน จึงเกิน 40% ทั้งคู่ · ราคาซื้อจากสูตรใช้ไม่ได้",
+      "score1": 7.7,
+      "vs": 10.0,
+      "q": 6,
+      "cf": 6.5,
+      "bs": 10,
+      "hold": "",
+      "reportPrice": 680.03
     }
   ]
 }

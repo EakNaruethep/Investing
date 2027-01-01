@@ -83,7 +83,7 @@ const yes=ok=>ok?'✓':'✗';
  rows.forEach((x,i)=>{const y=top+i*lh,c=x.g<=0?'var(--good)':x.g<=0.1?'var(--warn)':'var(--bad)',gate=x.s.b1||x.s.b2;
   s+=`<text x="${l-8}" y="${y+15}" fill="var(--text-primary)" font-size="12" text-anchor="end">${x.t}</text>`;
   s+=`<rect x="${l}" y="${y+2}" width="${Math.max(3,sx(x.g)-l)}" height="18" rx="2" fill="${c}" opacity="${gate?.9:.4}"><title>${x.t}: ราคา $${fx(S[x.t].price)} · ราคาซื้อ $${fx(S[x.t].buy)}</title></rect>`;
-  s+=`<text x="${sx(x.g)+6}" y="${y+15}" fill="var(--text-secondary)" font-size="12">${x.g<=0?'ถึงราคาซื้อแล้ว':'ต้องลงอีก '+Math.round(x.g*100)+'%'}${gate?'':' · ไม่ผ่าน B'}</text>`});
+  s+=`<text x="${sx(x.g)+6}" y="${y+15}" fill="var(--text-secondary)" font-size="12">${x.g<=0?'ถึงราคาซื้อแล้ว':'ต้องลงอีก '+Math.round(x.g*100)+'%'}${gate?'':' · ไม่ผ่าน B'}${x.s.c?'':' · ติดข้อ C สูตรใช้ไม่ได้'}</text>`});
  box.innerHTML=s+'</svg>';})();
 
 // ---- summary: second opinion table ----

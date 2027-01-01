@@ -118,7 +118,7 @@ def fetch_cf(sym):
                 if f is None:
                     continue
                 q.append([d, None if o is None else round(o, 2), None if c is None else round(-c, 2), round(f, 2)])
-            # Yahoo sometimes skips a quarter (e.g. AMZN Jun 2026). Fill such gaps from the repo's
+            # Yahoo sometimes skips a quarter (e.g. AMZN Jun 2026) or lags a new one (MU Dec 2026). Fill such gaps from the repo's
             # quarterly file scripts/backtest/q_<TICKER>.csv (USD millions) and mark them 'repo'.
             have = {r[0] for r in q}
             days = lambda x: datetime.strptime(x[:10], '%Y-%m-%d').toordinal()
@@ -127,7 +127,7 @@ def fetch_cf(sym):
                 for row in csv.DictReader(open(csvp, encoding='utf-8-sig')):
                     row = {k.strip().lower(): v for k, v in row.items()}
                     d = row.get('end', '')
-                    if q[0][0] < d < q[-1][0] and row.get('fcf') and not any(abs(days(d) - days(x)) < 45 for x in have):
+                    if q[0][0] < d and row.get('fcf') and not any(abs(days(d) - days(x)) < 45 for x in have):
                         q.append([d, round(float(row['ocf']) / 1e3, 2), round(-float(row['capex']) / 1e3, 2),
                                   round(float(row['fcf']) / 1e3, 2), 'repo'])
                 q.sort(key=lambda r: r[0])
