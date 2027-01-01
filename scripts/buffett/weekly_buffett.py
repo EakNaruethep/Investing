@@ -22,7 +22,7 @@ UA = 'investing-weekly-report research script contact@example.com'  # SEC asks f
 B = 1e9
 
 CIK = {'AAPL': 320193, 'MSFT': 789019, 'GOOGL': 1652044, 'AMZN': 1018724, 'META': 1326801,
-       'NVDA': 1045810, 'TSLA': 1318605}
+       'NVDA': 1045810, 'TSLA': 1318605, 'MU': 723125}
 # Not covered: TSM files 20-F in IFRS/TWD and SPCX has no SEC filings.
 NOT_COVERED = {'TSM': 'TSMC ยื่นงบ 20-F แบบ IFRS สกุลเงินบาทไต้หวัน ไม่อยู่ใน SEC us-gaap จึงยังไม่ได้ตรวจ',
                'SPCX': 'SpaceX ไม่มีงบใน SEC จึงตรวจไม่ได้'}
@@ -234,8 +234,12 @@ def collect(t):
     eql = latest_inst(facts, ['StockholdersEquity'])
     bal_end = eql['end']
     def at(tags):
-        x = latest_inst(facts, tags)
-        return x['val'] if x and x['end'] == bal_end else 0
+        # the first tag may be one the company stopped using (e.g. MU), so try each in turn
+        for tag in tags:
+            x = latest_inst(facts, [tag])
+            if x and x['end'] == bal_end:
+                return x['val']
+        return 0
     debt = max(at(['LongTermDebt']), at(['LongTermDebtNoncurrent', 'LongTermDebtAndCapitalLeaseObligations'])
                + at(['LongTermDebtCurrent', 'LongTermDebtAndCapitalLeaseObligationsCurrent'])) \
         + at(['CommercialPaper', 'ShortTermBorrowings'])
@@ -244,7 +248,7 @@ def collect(t):
     px0 = [p for d, p in px if D(d) <= D(b5['end'])][-1]
     return dict(rows=rows, eps0=eps0, y0=e0[:4], ttm_asof=tt['ocf'][1],
                 ttm={k: (v[0] or 0) / B for k, v in tt.items()}, bal_end=bal_end, debt=debt / B, eq=eql['val'] / B,
-                mc0=px0 * b5['dil'], insider=INSIDER.get(t, 0), splits=splits)
+                mc0=px0 * b5['dil'], insider=INSIDER.get(t), splits=splits)
 
 
 def evaluate(r, price, tnx, eps, V, buy):
@@ -298,7 +302,8 @@ def evaluate(r, price, tnx, eps, V, buy):
          cagr is not None and cagr >= 7 and losses == 0),
         (f"{dollar:.1f} เท่า", dollar >= 1),
         (f"{dilc:+.1f}%/ปี", dilc <= 1),
-        (f"SBC {sbcr:.1f}% · insider ~{r['insider']}%", sbcr <= 5 or r['insider'] >= 1),
+        (f"SBC {sbcr:.1f}% · insider " + (f"~{r['insider']}%" if r['insider'] is not None else 'ไม่มีข้อมูล'),
+         sbcr <= 5 or (r['insider'] or 0) >= 1),
         (f"P/V {pv:.2f} (ราคาซื้อ ${buy:,.0f})" if V else 'ไม่มีมูลค่า Graham', bool(V) and price <= buy),
         (f"EY {ey:.1f}% vs {tnx + 1:.1f}% · OE {oy:.1f}%", ey >= tnx + 1 or oy >= 6),
         (f"{pf:.0f} เท่า" if pf else 'FCF ติดลบ', pf is not None and pf <= 20),
